@@ -1,0 +1,11 @@
+{
+  "note": "示範流程與數據皆為模擬，NC 為示意片段。",
+  "steps": [
+    { "actor": "工程師", "kind": "say", "title": "提出需求", "text": "「這個底板的孔全部用鑽孔加工，M8 的孔要先中心鑽。」", "model": { "L": 160, "W": 90, "T": 14, "H": 0, "holes": 4, "D": 9 } },
+    { "actor": "孔特徵辨識", "kind": "table", "title": "辨識孔特徵", "rows": [["通孔 Ø9", "4 個"], ["深度", "14 mm（貫穿）"], ["方向", "+Z"]] },
+    { "actor": "AI Agent", "kind": "code", "title": "選擇工具並組參數", "code": "list_cam_setup {}\ncreate_tool {type: \"spot_drill\", diameter: 10}\ncreate_tool {type: \"drill\", diameter: 9}\ncreate_operation {type: \"spot_drilling\", holes: \"group_1\"}\ncreate_operation {type: \"drilling\", holes: \"group_1\", cycle: \"peck\"}" },
+    { "actor": "規則檢查", "kind": "table", "title": "依加工規範檢查", "rows": [["中心鑽", "已加入"], ["啄鑽", "孔深大於 1.5D，已啟用"], ["加工順序", "依最短路徑排序"]], "tone": "good" },
+    { "actor": "後處理", "kind": "code", "title": "輸出 NC（示意）", "code": "O1001 (DEMO DRILL)\nG90 G54 G17\nT1 M06 (SPOT DRILL D10)\nG43 H1 Z50. S1200 M03\nG81 X20. Y20. Z-2. R3. F120\nX140. Y20.\nX140. Y70.\nX20. Y70.\nG80\nT2 M06 (DRILL D9)\nG83 X20. Y20. Z-17. Q3. R3. F90\n..." },
+    { "actor": "工程師", "kind": "approve", "title": "檢查刀路後發布", "text": "工程師在 NX 中檢視刀路模擬，確認後發布到機台。下一站可接機床模擬做撞機驗證。" }
+  ]
+}

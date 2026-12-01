@@ -1,0 +1,19 @@
+{
+  "note": "示範：預先錄製的指令對應，不是即時連線 NX。",
+  "model": "bracket",
+  "params": { "L": 120, "W": 60, "T": 8, "H": 60, "holes": 0, "D": 9 },
+  "ranges": {
+    "L": { "label": "底板長度", "min": 60, "max": 200, "step": 5, "unit": "mm" },
+    "W": { "label": "寬度", "min": 30, "max": 120, "step": 5, "unit": "mm" },
+    "T": { "label": "厚度", "min": 4, "max": 20, "step": 1, "unit": "mm" },
+    "H": { "label": "立板高度", "min": 20, "max": 140, "step": 5, "unit": "mm" },
+    "holes": { "label": "底板孔數", "min": 0, "max": 4, "step": 2, "unit": "個" },
+    "D": { "label": "孔徑", "min": 5, "max": 14, "step": 1, "unit": "mm" }
+  },
+  "commands": [
+    { "say": "建立一個 L 型支架，底板 120×60，厚 8，立板高 60", "tool": "new_design {name: \"bracket\"}\nsketch.rectangle.two_point {p0: [0,0], p1: [120,60]}\nsolid.extrude {distance: 8}\n...", "set": { "L": 120, "W": 60, "T": 8, "H": 60, "holes": 0 } },
+    { "say": "在底板加 4 個 M8 通孔", "tool": "solid.hole {diameter: 9, count: 4, through: true}", "set": { "holes": 4, "D": 9 } },
+    { "say": "厚度加到 12", "tool": "set_parameter {name: \"T\", value: 12}", "set": { "T": 12 } },
+    { "say": "立板高度改成 90，再量一下總高", "tool": "set_parameter {name: \"H\", value: 90}\nmeasure {kind: \"bounding_box\"}", "set": { "H": 90 } }
+  ]
+}
